@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Der Richter und sein Henker - Choose your Path</title>
+  <style>
+    :root {
+      --ink: #1d1b18;
+      --paper: #f4f0e8;
+      --muted: #686052;
+      --line: #d8cfbf;
+      --accent: #9d2f2f;
+      --accent-dark: #681f24;
+      --blue: #243f5f;
+      --green: #315f48;
+      --gold: #8a6b23;
+      --shadow: 0 18px 55px rgba(29, 27, 24, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        linear-gradient(rgba(244, 240, 232, 0.88), rgba(244, 240, 232, 0.93)),
+        repeating-linear-gradient(90deg, rgba(36, 63, 95, 0.08) 0 1px, transparent 1px 84px),
+        radial-gradient(circle at 22% 18%, rgba(157, 47, 47, 0.18), transparent 28%),
+        radial-gradient(circle at 80% 78%, rgba(49, 95, 72, 0.18), transparent 30%),
+        #e9e1d3;
+    }
+
+    .shell {
+      width: min(980px, calc(100vw - 32px));
+      min-height: 100vh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      padding: 34px 0;
+    }
+
+    main {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 252, 245, 0.96);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(36, 63, 95, 0.10), rgba(138, 107, 35, 0.10));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(29, 27, 24, 0.35);
+      border-radius: 50%;
+      color: var(--accent-dark);
+      font-size: 24px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.84rem;
+    }
+
+    .restart {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fffaf1;
+      color: var(--ink);
+      min-height: 38px;
+      padding: 0 12px;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 650;
+    }
+
+    .restart:hover,
+    .choice:hover {
+      border-color: var(--accent);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 230px;
+      gap: 0;
+    }
+
+    .passage {
+      min-height: 560px;
+      padding: clamp(24px, 5vw, 58px);
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--accent-dark);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.7rem, 4vw, 3.2rem);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    p {
+      max-width: 66ch;
+      margin: 0 0 16px;
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      line-height: 1.62;
+    }
+
+    .choices {
+      display: grid;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .choice {
+      width: 100%;
+      min-height: 58px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffaf1;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 13px 16px;
+      text-align: left;
+      font: 650 0.98rem/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .choice small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    aside {
+      border-left: 1px solid var(--line);
+      background: rgba(245, 238, 225, 0.78);
+      padding: 24px 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .stat {
+      margin-bottom: 18px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meter {
+      height: 9px;
+      border-radius: 999px;
+      background: #ded5c5;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 50%;
+      border-radius: inherit;
+      background: var(--blue);
+      transition: width 220ms ease;
+    }
+
+    .fill.integrity {
+      background: var(--green);
+    }
+
+    .fill.time {
+      background: var(--gold);
+    }
+
+    .notes {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .ending {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      margin-bottom: 14px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(157, 47, 47, 0.12);
+      color: var(--accent-dark);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 750;
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100vw - 20px, 980px);
+        padding: 10px 0;
+        align-content: start;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .passage {
+        min-height: auto;
+        padding: 28px 20px;
+      }
+
+      aside {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main>
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">§</div>
+          <div>
+            <h1>Der Richter und sein Henker</h1>
+            <p class="subtitle">Choose-your-path nach Motiven des Kriminalromans</p>
+          </div>
+        </div>
+        <button class="restart" type="button" id="restart">↺ Neu</button>
+      </div>
+      <div class="layout">
+        <section class="passage" id="passage" aria-live="polite"></section>
+        <aside aria-label="Spielstand">
+          <div class="stat">
+            <div class="stat-label"><span>Verdacht gegen Tschanz</span><span id="suspicionValue">0</span></div>
+            <div class="meter"><div class="fill" id="suspicionFill"></div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label"><span>Integrität</span><span id="integrityValue">0</span></div>
+            <div class="meter"><div class="fill integrity" id="integrityFill"></div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label"><span>Zeit</span><span id="timeValue">0</span></div>
+            <div class="meter"><div class="fill time" id="timeFill"></div></div>
+          </div>
+          <div class="notes" id="notes">Vier Tage, ein Mord, eine alte Wette. Jede Entscheidung verschiebt den Fall.</div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const initialState = {
+      passage: "start",
+      suspicion: 0,
+      integrity: 55,
+      time: 70,
+      hasFiles: false,
+      warnedGastmann: false,
+      confrontedTschanz: false,
+      path: []
+    };
+
+    let state = loadState();
+
+    const passages = {
+      start: {
+        kicker: "Tag 1 · Twannbachschlucht",
+        title: "Der Wagen im Nebel",
+        text: [
+          "Ein Polizist sitzt tot in seinem Auto. Der Motor ist kalt, die Landschaft wirkt zu ordentlich, und doch passt nichts zusammen.",
+          "Du spielst Bärlach: krank, alt, aufmerksam. Dein Vorgesetzter will Tempo. Dein Assistent Tschanz will glänzen. Und irgendwo hinter dem Fall steht Gastmann, ein Mann, mit dem dich eine Wette aus früheren Jahren verbindet."
+        ],
+        choices: [
+          { label: "Tschanz die sichtbaren Ermittlungen führen lassen.", hint: "Du beobachtest ihn genauer, während er glaubt, das Spiel zu leiten.", target: "tschanz_fuehrt", effects: { suspicion: 8, integrity: -4, time: -8 } },
+          { label: "Selbst zur Spurensuche fahren.", hint: "Du riskierst deine Kräfte, bekommst aber eigene Eindrücke.", target: "spurensuche", effects: { suspicion: 4, integrity: 8, time: -12 } },
+          { label: "Zuerst die Akten Schmieds sichern.", hint: "Vielleicht liegt der Tote nicht nur im Wagen, sondern auch in seinen Notizen.", target: "akten", effects: { suspicion: 5, integrity: 3, time: -6, hasFiles: true } }
+        ]
+      },
+      tschanz_fuehrt: {
+        kicker: "Tag 1 · Polizeidirektion",
+        title: "Ein Assistent mit zu viel Eifer",
+        text: [
+          "Tschanz spricht schnell. Zu schnell. Er nennt Gastmann, bevor alle Spuren ausgewertet sind, und jedes seiner Argumente klingt vorbereitet.",
+          "Du lässt ihn reden. Unter seinen Sätzen hörst du Neid: auf Schmieds Bildung, auf dessen Sicherheit, auf ein Leben, das Tschanz nachbauen möchte."
+        ],
+        choices: [
+          { label: "Tschanz loben und weiter antreiben.", hint: "Wer sich sicher fühlt, verrät sich leichter.", target: "schriftsteller", effects: { suspicion: 14, integrity: -10, time: -6 } },
+          { label: "Ihn bremsen und auf korrekte Beweise bestehen.", hint: "Du schützt das Verfahren, verlierst aber Tempo.", target: "lutz", effects: { suspicion: 3, integrity: 12, time: -10 } },
+          { label: "Ihn beiläufig nach Schmieds Privatleben fragen.", hint: "Der Tonfall ist wichtiger als die Antwort.", target: "privatleben", effects: { suspicion: 12, integrity: 4, time: -6 } }
+        ]
+      },
+      spurensuche: {
+        kicker: "Tag 1 · Am Tatort",
+        title: "Was der Zufall übrig lässt",
+        text: [
+          "Die Spuren sind nicht stumm; sie sind nur unhöflich. Sie geben nichts preis, wenn man sie zu direkt fragt.",
+          "Eine Kleinigkeit irritiert dich: Tschanz kennt eine Einzelheit, die noch nicht im Bericht stehen dürfte. Vielleicht Zufall. Vielleicht ein Riss in der Maske."
+        ],
+        choices: [
+          { label: "Die Einzelheit protokollieren.", hint: "Kleine Beobachtungen werden später schwer.", target: "akten", effects: { suspicion: 10, integrity: 8, time: -5, hasFiles: true } },
+          { label: "Tschanz sofort damit konfrontieren.", hint: "Du setzt ihn unter Druck, bevor du genug in der Hand hast.", target: "fruehe_konfrontation", effects: { suspicion: 7, integrity: 1, time: -12, confrontedTschanz: true } },
+          { label: "Die Spur ignorieren und Gastmann verfolgen.", hint: "Die alte Wette zieht stärker als der neue Fall.", target: "gastmann_schatten", effects: { suspicion: -4, integrity: -10, time: -8 } }
+        ]
+      },
+      akten: {
+        kicker: "Tag 2 · Schmieds Zimmer",
+        title: "Das Leben eines Toten",
+        text: [
+          "Schmieds Unterlagen zeigen, dass er Gastmann näher kam, als es für einen einzelnen Beamten bequem ist. Namen, Einladungen, Andeutungen: ein Netz aus Einfluss und Angst.",
+          "Doch neben der Spur zu Gastmann liegt eine andere Spur. Jemand hat nicht nur Schmieds Fall übernommen, sondern auch seine Rolle."
+        ],
+        choices: [
+          { label: "Schmieds Material als offizielle Beweiskette sichern.", hint: "Langsamer, aber sauber.", target: "lutz", effects: { suspicion: 6, integrity: 14, time: -12, hasFiles: true } },
+          { label: "Mit den Akten Tschanz in eine Falle locken.", hint: "Du lässt ihn glauben, Gastmann werde entkommen.", target: "falle", effects: { suspicion: 18, integrity: -12, time: -8, hasFiles: true } },
+          { label: "Gastmann wissen lassen, dass die Akten existieren.", hint: "Ein gefährliches Signal an einen gefährlichen Gegner.", target: "gastmann_salon", effects: { suspicion: 5, integrity: -3, time: -10, hasFiles: true, warnedGastmann: true } }
+        ]
+      },
+      privatleben: {
+        kicker: "Tag 2 · Im Auto",
+        title: "Der Schatten Schmieds",
+        text: [
+          "Tschanz fährt zu schnell und spricht zu laut über Ordnung. Als du Schmieds Namen fallen lässt, wird seine Stimme hart.",
+          "Er will nicht nur den Fall lösen. Er will beweisen, dass Schmied überschätzt wurde. Der Mord bekommt ein Motiv, das kleiner und gefährlicher ist als Politik: gekränkter Ehrgeiz."
+        ],
+        choices: [
+          { label: "Seine Eifersucht offen benennen.", hint: "Du zwingst ihn zur Reaktion.", target: "fruehe_konfrontation", effects: { suspicion: 14, integrity: 4, time: -8, confrontedTschanz: true } },
+          { label: "So tun, als hättest du nichts bemerkt.", hint: "Tschanz bleibt in Bewegung.", target: "falle", effects: { suspicion: 18, integrity: -6, time: -6 } },
+          { label: "Lutz informieren und Tschanz abziehen lassen.", hint: "Das wäre korrekt, aber Lutz ist leicht zu beeinflussen.", target: "lutz", effects: { suspicion: 8, integrity: 16, time: -14 } }
+        ]
+      },
+      lutz: {
+        kicker: "Tag 2 · Büro des Chefs",
+        title: "Der Schreibtisch entscheidet mit",
+        text: [
+          "Lutz möchte moderne Methoden, klare Zuständigkeiten und keinen Ärger mit einflussreichen Leuten. Genau deshalb wird er Teil des Problems.",
+          "Ein Anwalt drängt darauf, Gastmann aus der Sache herauszuhalten. Der Fall bekommt plötzlich Türen, die sich von außen schließen."
+        ],
+        choices: [
+          { label: "Dienstweg einhalten und Gastmann vorerst meiden.", hint: "Du bewahrst deine Integrität, aber verlierst Initiative.", target: "dienstweg", effects: { suspicion: 6, integrity: 14, time: -16 } },
+          { label: "Lutz umgehen und heimlich weiterermitteln.", hint: "Du rettest Tempo, zahlst aber moralisch.", target: "gastmann_schatten", effects: { suspicion: 7, integrity: -8, time: -8 } },
+          { label: "Tschanz als Speerspitze gegen Gastmann vorschlagen.", hint: "Du ahnst, was das auslösen kann.", target: "falle", effects: { suspicion: 16, integrity: -16, time: -5 } }
+        ]
+      },
+      schriftsteller: {
+        kicker: "Tag 2 · Ein Haus am See",
+        title: "Der Zeuge mit Distanz",
+        text: [
+          "Der Schriftsteller kennt Gastmann als Gastgeber, nicht als Angeklagten. Er beschreibt einen Menschen, der gut und böse nicht aus Überzeugung tut, sondern aus Laune.",
+          "Das entlastet Gastmann im Mordfall, belastet ihn aber als Prinzip. Du begreifst: Dieser Fall ist nicht nur Kriminalistik, sondern eine Prüfung deiner eigenen Methode."
+        ],
+        choices: [
+          { label: "Gastmann direkt aufsuchen.", hint: "Die alte Wette tritt aus dem Schatten.", target: "gastmann_salon", effects: { suspicion: 4, integrity: -4, time: -8 } },
+          { label: "Zurück zu Tschanz und seine Reaktion testen.", hint: "Der Mörder soll einen Mörder finden.", target: "falle", effects: { suspicion: 16, integrity: -10, time: -6 } },
+          { label: "Den Zeugenbericht sauber in die Akten aufnehmen.", hint: "Du stärkst den Fall gegen Tschanz, nicht gegen Gastmann.", target: "dienstweg", effects: { suspicion: 8, integrity: 12, time: -10, hasFiles: true } }
+        ]
+      },
+      gastmann_schatten: {
+        kicker: "Tag 3 · Lamboing",
+        title: "Der Mann hinter den Türen",
+        text: [
+          "Gastmanns Haus wirkt wie eine Bühne für die Nachkriegszeit: Geld, Kontakte, Angst vor politischen Etiketten, höfliche Sätze mit scharfen Kanten.",
+          "Du kannst versuchen, ihn juristisch zu fassen. Oder du kannst sein eigenes Spiel spielen."
+        ],
+        choices: [
+          { label: "Nach Beweisen gegen Gastmann suchen.", hint: "Vielleicht genügt Wahrheit ohne Trick.", target: "beweise_gastmann", effects: { suspicion: 2, integrity: 10, time: -18 } },
+          { label: "Gastmann andeuten, dass ein Henker kommen wird.", hint: "Du setzt ein gefährliches Spiel in Gang.", target: "henker_ankuendigen", effects: { suspicion: 10, integrity: -20, time: -6, warnedGastmann: true } },
+          { label: "Zurückweichen und Tschanz beobachten.", hint: "Wer Angst hat, bewegt sich.", target: "falle", effects: { suspicion: 14, integrity: -4, time: -8 } }
+        ]
+      },
+      gastmann_salon: {
+        kicker: "Tag 3 · Gastmanns Salon",
+        title: "Die Wette im Raum",
+        text: [
+          "Gastmann empfängt dich mit der Ruhe eines Mannes, der zu oft davongekommen ist. Zwischen euch liegt eine alte Behauptung: dass ein Verbrechen möglich sei, das nie bewiesen wird.",
+          "Er ist im Mordfall womöglich unschuldig. Aber nicht unschuldig im größeren Sinn, der dich seit Jahrzehnten verfolgt."
+        ],
+        choices: [
+          { label: "Ihn provozieren und Tschanz als kommenden Gegner andeuten.", hint: "Du machst aus Wissen eine Waffe.", target: "henker_ankuendigen", effects: { suspicion: 12, integrity: -22, time: -5, warnedGastmann: true } },
+          { label: "Nur zuhören und seine Netzwerke erfassen.", hint: "Geduld gegen Hochmut.", target: "beweise_gastmann", effects: { suspicion: 4, integrity: 8, time: -12 } },
+          { label: "Zugeben, dass Tschanz dich mehr interessiert.", hint: "Gastmann wird vorsichtig, aber Tschanz bleibt dein Zentrum.", target: "falle", effects: { suspicion: 16, integrity: -5, time: -8 } }
+        ]
+      },
+      fruehe_konfrontation: {
+        kicker: "Tag 3 · Unter vier Augen",
+        title: "Zu früh ans Licht",
+        text: [
+          "Tschanz lächelt, aber es ist kein Lächeln mehr für Menschen. Du siehst, dass er begriffen hat: Du bist näher an ihm, als ihm lieb ist.",
+          "Ohne feste Beweise kann er fliehen, sich verhärten oder einen letzten riskanten Schritt tun."
+        ],
+        choices: [
+          { label: "Ihn offiziell festhalten lassen.", hint: "Das Verfahren steht auf wackligen Beinen.", target: "ende_fragil", effects: { suspicion: 8, integrity: 12, time: -20 } },
+          { label: "Ihm eine falsche Sicherheit geben.", hint: "Du lässt ihn glauben, er habe dich überzeugt.", target: "falle", effects: { suspicion: 20, integrity: -8, time: -6 } },
+          { label: "Ihn mit Gastmanns Namen reizen.", hint: "Du lenkst seine Angst nach außen.", target: "henker_ankuendigen", effects: { suspicion: 14, integrity: -18, time: -4 } }
+        ]
+      },
+      falle: {
+        kicker: "Tag 4 · Die letzte Bewegung",
+        title: "Eine Figur auf dem Brett",
+        text: [
+          "Du weißt genug, um Tschanz zu fürchten. Vielleicht weißt du auch genug, um ihn zu benutzen.",
+          "Er glaubt, Gastmann sei die Lösung seines Problems: Wenn Gastmann fällt, wirkt Schmieds Mord erklärbar. Wenn Gastmann schweigt, schweigen viele Fragen."
+        ],
+        choices: [
+          { label: "Tschanz laufen lassen.", hint: "Du wählst den Henker und nennst es Gerechtigkeit.", target: "ende_richter", effects: { suspicion: 18, integrity: -28, time: -6 } },
+          { label: "Tschanz stoppen und öffentlich überführen.", hint: "Du rettest Recht vor Rache.", target: "ende_gesetz", effects: { suspicion: 14, integrity: 22, time: -16 } },
+          { label: "Gastmann warnen und beide Männer beschatten lassen.", hint: "Ein riskanter Versuch, Spiel und Gesetz zusammenzubringen.", target: "ende_zufall", effects: { suspicion: 10, integrity: 4, time: -12, warnedGastmann: true } }
+        ]
+      },
+      dienstweg: {
+        kicker: "Tag 4 · Akten statt Abrechnung",
+        title: "Die langsamere Wahrheit",
+        text: [
+          "Du entscheidest dich für Protokolle, Zeugen, Widersprüche. Lutz ist genervt, Tschanz nervös, Gastmann amüsiert.",
+          "Das Recht ist langsam. Aber diesmal ist seine Langsamkeit kein Fehler, sondern ein Widerstand gegen deinen eigenen Wunsch nach Abrechnung."
+        ],
+        choices: [
+          { label: "Tschanz verhaften lassen.", hint: "Nicht alles ist bewiesen, aber genug ist gesichert.", target: "ende_gesetz", effects: { suspicion: 16, integrity: 18, time: -14 } },
+          { label: "Doch noch Gastmann als Ziel wählen.", hint: "Die alte Wette gewinnt wieder Macht.", target: "henker_ankuendigen", effects: { suspicion: 4, integrity: -18, time: -7 } },
+          { label: "Schmieds Akten an eine unabhängige Stelle geben.", hint: "Du gibst Kontrolle ab.", target: "ende_offen", effects: { suspicion: 8, integrity: 24, time: -20 } }
+        ]
+      },
+      beweise_gastmann: {
+        kicker: "Tag 4 · Gegen die Uhr",
+        title: "Der Beweis und sein Preis",
+        text: [
+          "Gastmanns altes Verbrechen bleibt wie Rauch: sichtbar, nicht greifbar. Im aktuellen Fall aber wird Tschanz immer deutlicher.",
+          "Du kannst die Wahrheit nehmen, die erreichbar ist. Oder weiter nach der Wahrheit greifen, die dich seit Jahrzehnten kränkt."
+        ],
+        choices: [
+          { label: "Den Mord an Schmied priorisieren.", hint: "Der Tote bekommt Vorrang vor deiner Wette.", target: "ende_gesetz", effects: { suspicion: 16, integrity: 18, time: -10 } },
+          { label: "Gastmann mit unbewiesener Schuld belasten.", hint: "Du gewinnst vielleicht, aber nicht sauber.", target: "ende_richter", effects: { suspicion: 8, integrity: -24, time: -6 } },
+          { label: "Beide Spuren offenlegen.", hint: "Die Öffentlichkeit bekommt die Zumutung der Ambivalenz.", target: "ende_offen", effects: { suspicion: 10, integrity: 12, time: -16 } }
+        ]
+      },
+      henker_ankuendigen: {
+        kicker: "Tag 4 · Die Drohung",
+        title: "Das Wort, das handelt",
+        text: [
+          "Du sprichst nicht viel. Aber du sprichst so, dass andere handeln. Gastmann versteht die Drohung. Tschanz spürt die Falle.",
+          "Jetzt entscheidet sich, ob du Ermittler geblieben bist oder längst Richter in eigener Sache."
+        ],
+        choices: [
+          { label: "Den Ablauf geschehen lassen.", hint: "Gastmann fällt, Tschanz zerbricht, du bleibst zurück.", target: "ende_richter", effects: { suspicion: 20, integrity: -30, time: -4 } },
+          { label: "Im letzten Moment eingreifen.", hint: "Vielleicht ist es noch nicht zu spät.", target: "ende_zufall", effects: { suspicion: 14, integrity: 8, time: -18 } },
+          { label: "Alles Lutz melden, auch deine Manipulation.", hint: "Du riskierst dich selbst.", target: "ende_bekenntnis", effects: { suspicion: 16, integrity: 28, time: -12 } }
+        ]
+      },
+      ende_richter: {
+        kicker: "Ende · Sieg ohne Freispruch",
+        title: "Der Richter",
+        ending: "Dunkles Ende",
+        text: [
+          "Gastmann stirbt nicht, weil das Gesetz ihn erreicht, sondern weil du Tschanz in seine Richtung gestoßen hast. Tschanz wird als Schmieds Mörder entlarvt und begreift, dass er die ganze Zeit Werkzeug war.",
+          "Du hast gewonnen, aber dein Sieg beweist auch Gastmanns These: Menschen lassen sich benutzen, Zufall lässt sich lenken, und Gerechtigkeit kann aussehen wie Rache."
+        ],
+        choices: [
+          { label: "Noch einmal spielen.", target: "start", reset: true }
+        ]
+      },
+      ende_gesetz: {
+        kicker: "Ende · Recht vor Rache",
+        title: "Die Akte bleibt offen",
+        ending: "Juristisches Ende",
+        text: [
+          "Tschanz wird wegen Schmieds Mord festgenommen. Der Fall ist weniger spektakulär, als Lutz gehofft hatte, aber tragfähiger.",
+          "Gastmann bleibt in vielen Dingen unberührt. Das schmerzt dich. Doch diesmal hast du niemanden zum Henker gemacht. Die Wette ist nicht gelöst; sie ist nur nicht wichtiger geworden als der Tote."
+        ],
+        choices: [
+          { label: "Noch einmal spielen.", target: "start", reset: true }
+        ]
+      },
+      ende_zufall: {
+        kicker: "Ende · Der dritte Spieler",
+        title: "Der Zufall widerspricht",
+        ending: "Ambivalentes Ende",
+        text: [
+          "Dein Plan kommt zu spät und zu früh zugleich. Eine Bewegung, ein falscher Blick, ein unerwarteter Zeuge: Der Zufall zerlegt die Ordnung, die du herstellen wolltest.",
+          "Tschanz wird sichtbar, Gastmann entkommt nicht unbeschädigt, aber nichts fühlt sich vollständig gerecht an. Vielleicht ist das die ehrlichste Antwort, die dieser Fall geben kann."
+        ],
+        choices: [
+          { label: "Noch einmal spielen.", target: "start", reset: true }
+        ]
+      },
+      ende_bekenntnis: {
+        kicker: "Ende · Selbstanklage",
+        title: "Der Preis der Wahrheit",
+        ending: "Moralisches Ende",
+        text: [
+          "Du meldest nicht nur Tschanz, sondern auch deinen eigenen Versuch, ihn zu lenken. Lutz ist fassungslos; zum ersten Mal ist sein Schreibtisch nicht weit genug weg.",
+          "Der Fall wird schmutziger, aber wahrer. Gastmann verliert seinen Mythos, Tschanz seine Maske, und du verlierst die bequeme Rolle des reinen Richters."
+        ],
+        choices: [
+          { label: "Noch einmal spielen.", target: "start", reset: true }
+        ]
+      },
+      ende_fragil: {
+        kicker: "Ende · Zu früh geschlossen",
+        title: "Der wacklige Fall",
+        ending: "Fragiles Ende",
+        text: [
+          "Tschanz wird festgehalten, aber die Beweislage ist dünn. Gastmanns Anwalt nutzt jeden Fehler, Lutz sucht Distanz, und der Fall droht an Formfragen zu zerbrechen.",
+          "Du hast Rache verhindert, aber vielleicht auch die Wahrheit gefährdet. Nicht jede moralisch richtige Bewegung ist taktisch klug."
+        ],
+        choices: [
+          { label: "Noch einmal spielen.", target: "start", reset: true }
+        ]
+      },
+      ende_offen: {
+        kicker: "Ende · Keine letzte Instanz",
+        title: "Die geteilte Wahrheit",
+        ending: "Offenes Ende",
+        text: [
+          "Die Akten verlassen deine Hand. Andere lesen, prüfen, zweifeln. Tschanz gerät unter Druck, Gastmanns Kreise werden sichtbar, aber kein einzelner Mensch darf das Urteil allein sprechen.",
+          "Vielleicht ist das weniger befriedigend als ein Finale. Vielleicht ist es gerade deshalb gerechter."
+        ],
+        choices: [
+          { label: "Noch einmal spielen.", target: "start", reset: true }
+        ]
+      }
+    };
+
+    function clamp(value) {
+      return Math.max(0, Math.min(100, value));
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("richterHenkerState"));
+        return saved && saved.passage ? saved : structuredClone(initialState);
+      } catch {
+        return structuredClone(initialState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("richterHenkerState", JSON.stringify(state));
+    }
+
+    function applyEffects(effects = {}) {
+      for (const [key, value] of Object.entries(effects)) {
+        if (typeof value === "number") {
+          state[key] = clamp((state[key] ?? 0) + value);
+        } else {
+          state[key] = value;
+        }
+      }
+    }
+
+    function go(choice) {
+      if (choice.reset) {
+        state = structuredClone(initialState);
+      } else {
+        applyEffects(choice.effects);
+        state.path.push(state.passage);
+        state.passage = chooseConditionalTarget(choice.target);
+      }
+      saveState();
+      render();
+    }
+
+    function chooseConditionalTarget(target) {
+      if (target === "ende_gesetz" && state.suspicion < 38) return "ende_fragil";
+      if (target === "ende_richter" && state.integrity > 58) return "ende_zufall";
+      if (target === "ende_offen" && state.time < 18) return "ende_zufall";
+      return target;
+    }
+
+    function render() {
+      const passage = passages[state.passage] || passages.start;
+      const text = passage.text.map((paragraph) => `<p>${paragraph}</p>`).join("");
+      const ending = passage.ending ? `<div class="ending">${passage.ending}</div>` : "";
+      const choices = passage.choices.map((choice, index) => `
+        <button class="choice" type="button" data-index="${index}">
+          ${choice.label}
+          ${choice.hint ? `<small>${choice.hint}</small>` : ""}
+        </button>
+      `).join("");
+
+      document.getElementById("passage").innerHTML = `
+        <p class="kicker">${passage.kicker}</p>
+        ${ending}
+        <h2>${passage.title}</h2>
+        ${text}
+        <div class="choices">${choices}</div>
+      `;
+
+      document.querySelectorAll(".choice").forEach((button) => {
+        button.addEventListener("click", () => go(passage.choices[Number(button.dataset.index)]));
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const stats = [
+        ["suspicion", "Verdacht"],
+        ["integrity", "Integrität"],
+        ["time", "Zeit"]
+      ];
+
+      for (const [key] of stats) {
+        const value = clamp(state[key]);
+        document.getElementById(`${key}Value`).textContent = value;
+        document.getElementById(`${key}Fill`).style.width = `${value}%`;
+      }
+
+      const note = state.integrity < 30
+        ? "Du bewegst dich gefährlich nah an Gastmanns Logik."
+        : state.suspicion > 65
+          ? "Tschanz ist kaum noch zu schützen; die Frage ist nur, wie du ihn stellst."
+          : state.time < 25
+            ? "Die Zeit wird knapp. Jede saubere Lösung kostet dich etwas."
+            : "Vier Tage, ein Mord, eine alte Wette. Jede Entscheidung verschiebt den Fall.";
+      document.getElementById("notes").textContent = note;
+    }
+
+    document.getElementById("restart").addEventListener("click", () => {
+      state = structuredClone(initialState);
+      saveState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

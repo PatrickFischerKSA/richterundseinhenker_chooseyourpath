@@ -1,0 +1,179 @@
+:: StoryTitle
+Der Richter und sein Henker - Choose your Path
+
+:: StoryData
+{
+  "ifid": "7B1C58C6-B4B3-40D6-9E21-42D97E6E9B45",
+  "format": "SugarCube",
+  "format-version": "2.36.1",
+  "start": "Start",
+  "zoom": 1
+}
+
+:: Start
+Ein Polizist sitzt tot in seinem Auto. Der Motor ist kalt, die Landschaft wirkt zu ordentlich, und doch passt nichts zusammen.
+
+Du spielst Bärlach: krank, alt, aufmerksam. Dein Vorgesetzter will Tempo. Dein Assistent Tschanz will glänzen. Und irgendwo hinter dem Fall steht Gastmann, ein Mann, mit dem dich eine Wette aus früheren Jahren verbindet.
+
+* [[Tschanz die sichtbaren Ermittlungen führen lassen.|Tschanz führt]]
+* [[Selbst zur Spurensuche fahren.|Spurensuche]]
+* [[Zuerst die Akten Schmieds sichern.|Akten]]
+
+:: Tschanz führt
+Tschanz spricht schnell. Zu schnell. Er nennt Gastmann, bevor alle Spuren ausgewertet sind, und jedes seiner Argumente klingt vorbereitet.
+
+Unter seinen Sätzen hörst du Neid: auf Schmieds Bildung, auf dessen Sicherheit, auf ein Leben, das Tschanz nachbauen möchte.
+
+* [[Tschanz loben und weiter antreiben.|Schriftsteller]]
+* [[Ihn bremsen und auf korrekte Beweise bestehen.|Lutz]]
+* [[Ihn beiläufig nach Schmieds Privatleben fragen.|Privatleben]]
+
+:: Spurensuche
+Die Spuren sind nicht stumm; sie sind nur unhöflich. Sie geben nichts preis, wenn man sie zu direkt fragt.
+
+Eine Kleinigkeit irritiert dich: Tschanz kennt eine Einzelheit, die noch nicht im Bericht stehen dürfte. Vielleicht Zufall. Vielleicht ein Riss in der Maske.
+
+* [[Die Einzelheit protokollieren.|Akten]]
+* [[Tschanz sofort damit konfrontieren.|Frühe Konfrontation]]
+* [[Die Spur ignorieren und Gastmann verfolgen.|Gastmanns Schatten]]
+
+:: Akten
+Schmieds Unterlagen zeigen, dass er Gastmann näher kam, als es für einen einzelnen Beamten bequem ist. Namen, Einladungen, Andeutungen: ein Netz aus Einfluss und Angst.
+
+Doch neben der Spur zu Gastmann liegt eine andere Spur. Jemand hat nicht nur Schmieds Fall übernommen, sondern auch seine Rolle.
+
+* [[Schmieds Material als offizielle Beweiskette sichern.|Lutz]]
+* [[Mit den Akten Tschanz in eine Falle locken.|Falle]]
+* [[Gastmann wissen lassen, dass die Akten existieren.|Gastmanns Salon]]
+
+:: Privatleben
+Tschanz fährt zu schnell und spricht zu laut über Ordnung. Als du Schmieds Namen fallen lässt, wird seine Stimme hart.
+
+Er will nicht nur den Fall lösen. Er will beweisen, dass Schmied überschätzt wurde.
+
+* [[Seine Eifersucht offen benennen.|Frühe Konfrontation]]
+* [[So tun, als hättest du nichts bemerkt.|Falle]]
+* [[Lutz informieren und Tschanz abziehen lassen.|Lutz]]
+
+:: Lutz
+Lutz möchte moderne Methoden, klare Zuständigkeiten und keinen Ärger mit einflussreichen Leuten. Genau deshalb wird er Teil des Problems.
+
+Ein Anwalt drängt darauf, Gastmann aus der Sache herauszuhalten. Der Fall bekommt plötzlich Türen, die sich von außen schließen.
+
+* [[Dienstweg einhalten und Gastmann vorerst meiden.|Dienstweg]]
+* [[Lutz umgehen und heimlich weiterermitteln.|Gastmanns Schatten]]
+* [[Tschanz als Speerspitze gegen Gastmann vorschlagen.|Falle]]
+
+:: Schriftsteller
+Der Schriftsteller kennt Gastmann als Gastgeber, nicht als Angeklagten. Er beschreibt einen Menschen, der gut und böse nicht aus Überzeugung tut, sondern aus Laune.
+
+Das entlastet Gastmann im Mordfall, belastet ihn aber als Prinzip.
+
+* [[Gastmann direkt aufsuchen.|Gastmanns Salon]]
+* [[Zurück zu Tschanz und seine Reaktion testen.|Falle]]
+* [[Den Zeugenbericht sauber in die Akten aufnehmen.|Dienstweg]]
+
+:: Gastmanns Schatten
+Gastmanns Haus wirkt wie eine Bühne für die Nachkriegszeit: Geld, Kontakte, Angst vor politischen Etiketten, höfliche Sätze mit scharfen Kanten.
+
+Du kannst versuchen, ihn juristisch zu fassen. Oder du kannst sein eigenes Spiel spielen.
+
+* [[Nach Beweisen gegen Gastmann suchen.|Beweise Gastmann]]
+* [[Gastmann andeuten, dass ein Henker kommen wird.|Henker ankündigen]]
+* [[Zurückweichen und Tschanz beobachten.|Falle]]
+
+:: Gastmanns Salon
+Gastmann empfängt dich mit der Ruhe eines Mannes, der zu oft davongekommen ist. Zwischen euch liegt eine alte Behauptung: dass ein Verbrechen möglich sei, das nie bewiesen wird.
+
+Er ist im Mordfall womöglich unschuldig. Aber nicht unschuldig im größeren Sinn, der dich seit Jahrzehnten verfolgt.
+
+* [[Ihn provozieren und Tschanz als kommenden Gegner andeuten.|Henker ankündigen]]
+* [[Nur zuhören und seine Netzwerke erfassen.|Beweise Gastmann]]
+* [[Zugeben, dass Tschanz dich mehr interessiert.|Falle]]
+
+:: Frühe Konfrontation
+Tschanz lächelt, aber es ist kein Lächeln mehr für Menschen. Du siehst, dass er begriffen hat: Du bist näher an ihm, als ihm lieb ist.
+
+Ohne feste Beweise kann er fliehen, sich verhärten oder einen letzten riskanten Schritt tun.
+
+* [[Ihn offiziell festhalten lassen.|Ende: Wackliger Fall]]
+* [[Ihm eine falsche Sicherheit geben.|Falle]]
+* [[Ihn mit Gastmanns Namen reizen.|Henker ankündigen]]
+
+:: Falle
+Du weißt genug, um Tschanz zu fürchten. Vielleicht weißt du auch genug, um ihn zu benutzen.
+
+Er glaubt, Gastmann sei die Lösung seines Problems: Wenn Gastmann fällt, wirkt Schmieds Mord erklärbar. Wenn Gastmann schweigt, schweigen viele Fragen.
+
+* [[Tschanz laufen lassen.|Ende: Richter]]
+* [[Tschanz stoppen und öffentlich überführen.|Ende: Gesetz]]
+* [[Gastmann warnen und beide Männer beschatten lassen.|Ende: Zufall]]
+
+:: Dienstweg
+Du entscheidest dich für Protokolle, Zeugen, Widersprüche. Lutz ist genervt, Tschanz nervös, Gastmann amüsiert.
+
+Das Recht ist langsam. Aber diesmal ist seine Langsamkeit kein Fehler, sondern ein Widerstand gegen deinen eigenen Wunsch nach Abrechnung.
+
+* [[Tschanz verhaften lassen.|Ende: Gesetz]]
+* [[Doch noch Gastmann als Ziel wählen.|Henker ankündigen]]
+* [[Schmieds Akten an eine unabhängige Stelle geben.|Ende: Offen]]
+
+:: Beweise Gastmann
+Gastmanns altes Verbrechen bleibt wie Rauch: sichtbar, nicht greifbar. Im aktuellen Fall aber wird Tschanz immer deutlicher.
+
+Du kannst die Wahrheit nehmen, die erreichbar ist. Oder weiter nach der Wahrheit greifen, die dich seit Jahrzehnten kränkt.
+
+* [[Den Mord an Schmied priorisieren.|Ende: Gesetz]]
+* [[Gastmann mit unbewiesener Schuld belasten.|Ende: Richter]]
+* [[Beide Spuren offenlegen.|Ende: Offen]]
+
+:: Henker ankündigen
+Du sprichst nicht viel. Aber du sprichst so, dass andere handeln. Gastmann versteht die Drohung. Tschanz spürt die Falle.
+
+Jetzt entscheidet sich, ob du Ermittler geblieben bist oder längst Richter in eigener Sache.
+
+* [[Den Ablauf geschehen lassen.|Ende: Richter]]
+* [[Im letzten Moment eingreifen.|Ende: Zufall]]
+* [[Alles Lutz melden, auch deine Manipulation.|Ende: Bekenntnis]]
+
+:: Ende: Richter
+Gastmann stirbt nicht, weil das Gesetz ihn erreicht, sondern weil du Tschanz in seine Richtung gestoßen hast. Tschanz wird als Schmieds Mörder entlarvt und begreift, dass er die ganze Zeit Werkzeug war.
+
+Du hast gewonnen, aber dein Sieg beweist auch Gastmanns These: Menschen lassen sich benutzen, Zufall lässt sich lenken, und Gerechtigkeit kann aussehen wie Rache.
+
+[[Noch einmal spielen.|Start]]
+
+:: Ende: Gesetz
+Tschanz wird wegen Schmieds Mord festgenommen. Der Fall ist weniger spektakulär, aber tragfähiger.
+
+Gastmann bleibt in vielen Dingen unberührt. Das schmerzt dich. Doch diesmal hast du niemanden zum Henker gemacht.
+
+[[Noch einmal spielen.|Start]]
+
+:: Ende: Zufall
+Dein Plan kommt zu spät und zu früh zugleich. Eine Bewegung, ein falscher Blick, ein unerwarteter Zeuge: Der Zufall zerlegt die Ordnung, die du herstellen wolltest.
+
+Tschanz wird sichtbar, Gastmann entkommt nicht unbeschädigt, aber nichts fühlt sich vollständig gerecht an.
+
+[[Noch einmal spielen.|Start]]
+
+:: Ende: Bekenntnis
+Du meldest nicht nur Tschanz, sondern auch deinen eigenen Versuch, ihn zu lenken. Lutz ist fassungslos; zum ersten Mal ist sein Schreibtisch nicht weit genug weg.
+
+Der Fall wird schmutziger, aber wahrer.
+
+[[Noch einmal spielen.|Start]]
+
+:: Ende: Wackliger Fall
+Tschanz wird festgehalten, aber die Beweislage ist dünn. Gastmanns Anwalt nutzt jeden Fehler, Lutz sucht Distanz, und der Fall droht an Formfragen zu zerbrechen.
+
+Du hast Rache verhindert, aber vielleicht auch die Wahrheit gefährdet.
+
+[[Noch einmal spielen.|Start]]
+
+:: Ende: Offen
+Die Akten verlassen deine Hand. Andere lesen, prüfen, zweifeln. Tschanz gerät unter Druck, Gastmanns Kreise werden sichtbar, aber kein einzelner Mensch darf das Urteil allein sprechen.
+
+Vielleicht ist das weniger befriedigend als ein Finale. Vielleicht ist es gerade deshalb gerechter.
+
+[[Noch einmal spielen.|Start]]
